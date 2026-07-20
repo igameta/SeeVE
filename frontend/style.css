@@ -1,0 +1,449 @@
+/* Global Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333333;
+    background-color: #f7f7f7;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 24px;
+}
+
+/* Header Styles */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #333333;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+.title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111111;
+    letter-spacing: -0.5px;
+}
+
+.mode-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mode-label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #666666;
+}
+
+.btn-mode {
+    font-size: 12px;
+    padding: 4px 10px;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 2px;
+    cursor: pointer;
+    color: #666666;
+    transition: all 0.15s ease;
+}
+
+.btn-mode.active {
+    background-color: #333333;
+    color: #ffffff;
+    border-color: #333333;
+}
+
+.status-indicator {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 2px;
+    border: 1px solid transparent;
+}
+
+.status-online {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border-color: #a5d6a7;
+}
+
+.status-offline {
+    background-color: #ffebee;
+    color: #c62828;
+    border-color: #ffcdd2;
+}
+
+/* Search Form Styles */
+.search-section {
+    background-color: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 2px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.search-form {
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 200px;
+}
+
+.form-group label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #555555;
+    text-transform: uppercase;
+}
+
+.form-group input {
+    height: 32px;
+    padding: 6px 10px;
+    border: 1px solid #cccccc;
+    border-radius: 2px;
+    font-size: 13px;
+    color: #333333;
+    background-color: #ffffff;
+}
+
+.form-group input:focus {
+    border-color: #333333;
+    outline: none;
+}
+
+.btn-primary {
+    height: 32px;
+    padding: 0 16px;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    border: none;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-primary:hover {
+    background-color: #333333;
+}
+
+.btn-secondary {
+    height: 28px;
+    padding: 0 10px;
+    background-color: #ffffff;
+    color: #333333;
+    border: 1px solid #cccccc;
+    border-radius: 2px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #f0f0f0;
+    border-color: #999999;
+}
+
+.btn-sm {
+    font-size: 11px;
+    height: 24px;
+    padding: 0 8px;
+}
+
+/* Loading & Error Indicators */
+.loading-indicator {
+    padding: 12px;
+    background-color: #e3f2fd;
+    color: #0d47a1;
+    border: 1px solid #bbdefb;
+    border-radius: 2px;
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.error-box {
+    padding: 12px;
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+    border-radius: 2px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Dashboard Grid Layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dashboard-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Panel Styles */
+.panel {
+    background-color: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 2px;
+    padding: 16px;
+}
+
+.panel-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.panel-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #222222;
+    border-left: 3px solid #333333;
+    padding-left: 8px;
+    margin-bottom: 12px;
+}
+
+.panel-header-row .panel-title {
+    margin-bottom: 0;
+}
+
+/* Data Table Styles */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+}
+
+.data-table th, .data-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #eeeeee;
+    text-align: left;
+}
+
+.data-table th {
+    width: 30%;
+    font-weight: bold;
+    color: #666666;
+    background-color: #fafafa;
+    font-size: 12px;
+}
+
+.data-table td {
+    color: #222222;
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 2px 6px;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 2px;
+    text-transform: uppercase;
+}
+
+.badge-critical {
+    background-color: #c62828;
+    color: #ffffff;
+}
+
+.badge-high {
+    background-color: #ef6c00;
+    color: #ffffff;
+}
+
+.badge-medium {
+    background-color: #f9a825;
+    color: #212121;
+}
+
+.badge-low {
+    background-color: #2e7d32;
+    color: #ffffff;
+}
+
+.badge-info {
+    background-color: #616161;
+    color: #ffffff;
+}
+
+/* Description & Assessment Blocks */
+.description-box {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #e0e0e0;
+}
+
+.description-box h3, .assessment-item h3, .code-box h3 {
+    font-size: 12px;
+    font-weight: bold;
+    color: #555555;
+    margin-bottom: 6px;
+}
+
+.description-box p {
+    color: #444444;
+    font-size: 13px;
+    text-align: justify;
+}
+
+.assessment-item {
+    margin-bottom: 16px;
+}
+
+.assessment-item:last-child {
+    margin-bottom: 0;
+}
+
+.text-block {
+    background-color: #fafafa;
+    border-left: 2px solid #cccccc;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: #333333;
+    white-space: pre-wrap;
+    text-align: justify;
+}
+
+/* Code block styles */
+.code-box {
+    margin-top: 12px;
+}
+
+.code-box pre {
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    padding: 12px;
+    border-radius: 2px;
+    overflow-x: auto;
+    max-height: 250px;
+    font-family: Consolas, "Courier New", Courier, monospace;
+    font-size: 12px;
+    white-space: pre;
+    border: 1px solid #333333;
+}
+
+/* Recommendations Table Styles */
+.recommendations-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.recommendations-table th, .recommendations-table td {
+    padding: 10px;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: left;
+}
+
+.recommendations-table th {
+    background-color: #fafafa;
+    font-size: 11px;
+    font-weight: bold;
+    color: #666666;
+    text-transform: uppercase;
+}
+
+.recommendations-table tbody tr:hover {
+    background-color: #f7f7f7;
+    cursor: pointer;
+}
+
+.recommendations-table td {
+    font-size: 13px;
+}
+
+.recommendations-table td.cve-col {
+    font-weight: bold;
+    color: #0d47a1;
+    text-decoration: underline;
+}
+
+/* Utility classes */
+.font-mono {
+    font-family: Consolas, "Courier New", Courier, monospace;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Refresh button style */
+.btn-refresh {
+    font-size: 11px;
+    font-weight: normal;
+    padding: 2px 6px;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 2px;
+    cursor: pointer;
+    color: #555555;
+    margin-left: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s ease;
+    vertical-align: middle;
+}
+
+.btn-refresh:hover:not(:disabled) {
+    background-color: #f0f0f0;
+    border-color: #999999;
+    color: #111111;
+}
+
+.btn-refresh:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* NVD Link in Recommendations Table */
+.nvd-link {
+    color: #d84315 !important;
+    text-decoration: none !important;
+    font-weight: bold;
+}
+
+.nvd-link:hover {
+    text-decoration: underline !important;
+}

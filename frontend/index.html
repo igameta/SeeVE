@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CVE Evaluation Dashboard (Minimal)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">CVE Evaluation Dashboard</h1>
+            <div class="mode-selector">
+                <span class="mode-label">モード:</span>
+                <button id="btn-mode-mock" class="btn-mode active">Mock Mode</button>
+                <button id="btn-mode-live" class="btn-mode">Live Mode</button>
+                <span id="connection-status" class="status-indicator status-offline">Offline</span>
+            </div>
+        </header>
+
+        <!-- Search Bar -->
+        <section class="search-section">
+            <form id="search-form" class="search-form">
+                <div class="form-group">
+                    <label for="input-cve">CVE ID</label>
+                    <input type="text" id="input-cve" placeholder="e.g. CVE-2017-0144" required>
+                </div>
+                <div class="form-group">
+                    <label for="input-product">製品 / ベンダー (任意)</label>
+                    <input type="text" id="input-product" placeholder="e.g. windows">
+                </div>
+                <button type="submit" id="btn-search" class="btn-primary">評価実行</button>
+            </form>
+        </section>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading-indicator hidden">
+            評価処理を実行中...
+        </div>
+
+        <!-- Error Message -->
+        <div id="error-message" class="error-box hidden"></div>
+
+        <!-- Dashboard Grid -->
+        <main id="dashboard" class="dashboard-grid hidden">
+            
+            <!-- Column Left: CVE & AI Assessment -->
+            <div class="dashboard-column">
+                
+                <!-- CVE Metadata -->
+                <section class="panel">
+                    <h2 class="panel-title">
+                        脆弱性情報 (CVE Metadata)
+                        <button id="btn-force-reload" class="btn-refresh" title="キャッシュを無視して再評価">再評価 🔄</button>
+                    </h2>
+                    <table class="data-table">
+                        <tr>
+                            <th>CVE ID</th>
+                            <td id="cve-id-val" class="font-mono">N/A</td>
+                        </tr>
+                        <tr>
+                            <th>公開日</th>
+                            <td id="cve-published-val">N/A</td>
+                        </tr>
+                        <tr>
+                            <th>最終更新日</th>
+                            <td id="cve-modified-val">N/A</td>
+                        </tr>
+                        <tr>
+                            <th>重要度 (Severity)</th>
+                            <td><span id="cve-severity-badge" class="badge">N/A</span></td>
+                        </tr>
+                    </table>
+                    <div class="description-box">
+                        <h3>説明 (Description)</h3>
+                        <p id="cve-desc-val">N/A</p>
+                    </div>
+                </section>
+
+                <!-- AI Assessment -->
+                <section class="panel">
+                    <h2 class="panel-title">AI悪用可能性評価 (AI Assessment)</h2>
+                    <div class="assessment-item">
+                        <h3>アタックサーフェス (Attack Surface)</h3>
+                        <p id="ai-surface-val" class="text-block">N/A</p>
+                    </div>
+                    <div class="assessment-item">
+                        <h3>ペイロードの構造 (Payload Structure)</h3>
+                        <p id="ai-payload-val" class="text-block">N/A</p>
+                    </div>
+                    <div class="assessment-item">
+                        <h3>実行前提条件 (Prerequisites)</h3>
+                        <p id="ai-prereq-val" class="text-block">N/A</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Column Right: Exploit & Recommendations -->
+            <div class="dashboard-column">
+
+                <!-- Exploit Information -->
+                <section class="panel">
+                    <div class="panel-header-row">
+                        <h2 class="panel-title">実証コード情報 (Exploit Details)</h2>
+                        <button id="btn-copy-code" class="btn-secondary btn-sm">コードをコピー</button>
+                    </div>
+                    <table class="data-table">
+                        <tr>
+                            <th>Exploit ID</th>
+                            <td id="exp-id-val" class="font-mono">N/A</td>
+                        </tr>
+                        <tr>
+                            <th>タイトル</th>
+                            <td id="exp-title-val">N/A</td>
+                        </tr>
+                        <tr>
+                            <th>ファイルパス</th>
+                            <td id="exp-file-val" class="font-mono">N/A</td>
+                        </tr>
+                        <tr>
+                            <th>参照元 URL</th>
+                            <td><a id="exp-url-link" href="#" target="_blank" rel="noopener">リンクを開く</a></td>
+                        </tr>
+                    </table>
+                    <div class="code-box">
+                        <h3>コード / 説明メタデータ</h3>
+                        <pre><code id="exp-code-val">No exploit content loaded.</code></pre>
+                    </div>
+                </section>
+
+                <!-- Recommendations -->
+                <section class="panel">
+                    <h2 class="panel-title">類似の推奨脆弱性 (Recommendations)</h2>
+                    <table class="recommendations-table">
+                        <thead>
+                            <tr>
+                                <th>CVE ID</th>
+                                <th>類似度スコア</th>
+                                <th>説明</th>
+                                <th>外部リンク</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recommendations-list">
+                            <tr>
+                                <td colspan="4" class="text-center">データなし</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </div>
+
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
