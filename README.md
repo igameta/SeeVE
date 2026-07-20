@@ -1,6 +1,6 @@
-# 智的 (Chiteki) - 脆弱性統合分析・類似度検索プラットフォーム
+# SeeVE - 脆弱性統合分析・類似度検索プラットフォーム
 
-**智的 (Chiteki)** は、NVD (National Vulnerability Database) の CVE 情報と ExploitDB の実証コード (PoC) を統合・分析し、LLM による自動脆弱性悪用可能性評価と 2 段階ハイブリッド検索アルゴリズムに基づく類似脆弱性推測を提供するセキュリティ解析プラットフォームです。
+SeeVEは、NVD (National Vulnerability Database) の CVE 情報と ExploitDB の実証コード (PoC) を統合・分析し、LLM による自動脆弱性悪用可能性評価と 2 段階ハイブリッド検索アルゴリズムに基づく類似脆弱性推測を提供するセキュリティ解析プラットフォームです。
 
 ---
 
